@@ -1,0 +1,2 @@
+# frigate
+My frigate configuration
