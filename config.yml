@@ -1,0 +1,65 @@
+mqtt:
+  enabled: true
+  host: 
+  user: 
+  password: 
+
+detectors:
+  amd_gpu:
+    type: onnx
+
+model:
+  model_type: yolo-generic
+  width: 320
+  height: 320
+  input_tensor: nchw
+  input_pixel_format: rgb
+  input_dtype: float
+  path: /config/models/yolov9-t-320.onnx
+  labelmap_path: /labelmap/coco-80.txt
+
+ffmpeg:
+  hwaccel_args: preset-vaapi
+  input_args: preset-rtsp-generic
+
+objects:
+  track:
+    - person
+    - motorcycle
+    - bicycle
+    - dog
+    - cat
+  filters:
+    person:
+      min_score: .65
+      threshold: .85
+
+cameras:
+  garage:
+    enabled: true
+    ffmpeg:
+      inputs:
+        - path: rtsp://username:password@ip:port/h265Preview_01_sub
+          roles:
+            - detect
+        - path: rtsp://username:password@ip:port/h265Preview_01_main
+          roles:
+            - record
+    detect:
+      enabled: true
+      width: 1280
+      height: 720
+      fps: 10
+    motion:
+      threshold: 30
+      contour_area: 100
+    record:
+      enabled: true
+      retain:
+        days: 7
+
+version: 0.16-0
+
+face_recognition:
+  enabled: true
+  model_size: small
